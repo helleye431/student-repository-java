@@ -7,7 +7,10 @@ spring:
   application:
     name: student
   jpa:
-    hibernate.ddl-auto: update
+    hibernate.ddl-auto: validate
+  liquibase:
+    enabled: true #если false то миграция не будет выполняться автоматически при запуске приложения
+    change-log: classpath:migrations/db.changelog-master.yaml
   datasource:
     url: jdbc:postgresql://localhost:5432/student-db
     username: postgres

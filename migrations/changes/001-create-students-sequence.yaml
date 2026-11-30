@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-students-sequence
+      author: student
+      changes:
+        - createSequence:
+            sequenceName: students_seq
+            incrementBy: 50

@@ -9,7 +9,7 @@ spring:
       connection-init-sql: SELECT 1
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: validate
 
 logging:
   level:

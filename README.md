@@ -34,6 +34,20 @@
 | Администратор (`ADMIN`) | `admin@example.com` | `admin` |
 | Суперадминистратор (`SUPER_ADMIN`) | `superadmin@example.com` | `superAdmin` |
 
+# Миграции базы данных
+
+Liquibase автоматически применяет миграции при запуске приложения. Главный файл —
+`migrations/db.changelog-master.yaml`, изменения схемы находятся
+в `migrations/changes/` в корне проекта.
+
+Каждый changeset находится в отдельном файле:
+
+- `001-create-students-sequence.yaml` — последовательность для ID студентов;
+- `002-create-students.yaml` — таблица студентов;
+- `003-create-users.yaml` — таблица пользователей;
+- `004-create-user-roles.yaml` — роли пользователей и связь с пользователями.
+
+
 # Тесты
 
 macOS/Linux:
@@ -49,3 +63,4 @@ Windows (PowerShell):
 ```
 
 В `ControllersTest` проверяются вход, CRUD студентов и пользователей, роли и ошибки API. Порог JaCoCo — 80% строк.
+Тестовая база H2 также создаётся через Liquibase, после чего Hibernate проверяет схему.
