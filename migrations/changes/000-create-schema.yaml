@@ -4,4 +4,4 @@ databaseChangeLog:
       author: student
       changes:
         - sql:
-            sql: CREATE SCHEMA IF NOT EXISTS ${applicationSchema}
+            sql: CREATE SCHEMA IF NOT EXISTS students_schema

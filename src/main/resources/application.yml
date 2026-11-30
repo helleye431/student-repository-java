@@ -8,17 +8,14 @@ spring:
     name: student
   jpa:
     hibernate.ddl-auto: validate
+    properties:
+      hibernate.default_schema: students_schema
   liquibase:
     enabled: true #если false то миграция не будет выполняться автоматически при запуске приложения
     change-log: classpath:migrations/db.changelog-master.yaml
-    default-schema: ${spring.datasource.hikari.schema}
+    default-schema: students_schema
     liquibase-schema: public
-    parameters:
-      applicationSchema: ${spring.datasource.hikari.schema}
   datasource:
     url: jdbc:postgresql://localhost:5432/student-db
     username: postgres
     password: postgres
-    hikari:
-      schema: students_schema
-      connection-timeout: 10000

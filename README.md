@@ -49,8 +49,10 @@ Liquibase автоматически применяет миграции при 
 - `004-create-user-roles.yaml` — роли пользователей и связь с пользователями.
 
 Liquibase сначала создаёт `students_schema`, затем последовательность и таблицы.
-Имя схемы берётся из `spring.datasource.hikari.schema`. Служебные таблицы
-`databasechangelog` и `databasechangeloglock` находятся в существующей схеме `public`,
+Имя схемы фиксировано в миграции и настройках JPA/Liquibase: `students_schema`.
+Отдельная настройка Hikari не требуется: Spring Boot использует пул соединений
+с параметрами по умолчанию. Служебные таблицы `databasechangelog` и
+`databasechangeloglock` находятся в существующей схеме `public`.
 
 
 ```sql
