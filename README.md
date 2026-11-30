@@ -50,20 +50,7 @@ Liquibase автоматически применяет миграции при 
 
 Liquibase сначала создаёт `students_schema`, затем последовательность и таблицы.
 Имя схемы фиксировано в миграции и настройках JPA/Liquibase: `students_schema`.
-Отдельная настройка Hikari не требуется: Spring Boot использует пул соединений
-с параметрами по умолчанию. Служебные таблицы `databasechangelog` и
-`databasechangeloglock` находятся в существующей схеме `public`.
 
-
-```sql
-BEGIN;
-ALTER TABLE students_schema.databasechangelog SET SCHEMA public;
-ALTER TABLE students_schema.databasechangeloglock SET SCHEMA public;
-COMMIT;
-```
-
-Для новой базы перенос не нужен. Пользователь подключения должен иметь право
-создавать схемы в базе `student-db`.
 
 # Тесты
 
