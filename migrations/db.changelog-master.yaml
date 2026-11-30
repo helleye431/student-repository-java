@@ -1,5 +1,8 @@
 databaseChangeLog:
   - include:
+      file: changes/000-create-schema.yaml
+      relativeToChangelogFile: true
+  - include:
       file: changes/001-create-students-sequence.yaml
       relativeToChangelogFile: true
   - include:

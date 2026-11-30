@@ -42,11 +42,26 @@ Liquibase автоматически применяет миграции при 
 
 Каждый changeset находится в отдельном файле:
 
+- `000-create-schema.yaml` — схема приложения;
 - `001-create-students-sequence.yaml` — последовательность для ID студентов;
 - `002-create-students.yaml` — таблица студентов;
 - `003-create-users.yaml` — таблица пользователей;
 - `004-create-user-roles.yaml` — роли пользователей и связь с пользователями.
 
+Liquibase сначала создаёт `students_schema`, затем последовательность и таблицы.
+Имя схемы берётся из `spring.datasource.hikari.schema`. Служебные таблицы
+`databasechangelog` и `databasechangeloglock` находятся в существующей схеме `public`,
+
+
+```sql
+BEGIN;
+ALTER TABLE students_schema.databasechangelog SET SCHEMA public;
+ALTER TABLE students_schema.databasechangeloglock SET SCHEMA public;
+COMMIT;
+```
+
+Для новой базы перенос не нужен. Пользователь подключения должен иметь право
+создавать схемы в базе `student-db`.
 
 # Тесты
 

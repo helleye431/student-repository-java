@@ -6,7 +6,6 @@ spring:
     password: ""
     hikari:
       schema: PUBLIC
-      connection-init-sql: SELECT 1
   jpa:
     hibernate:
       ddl-auto: validate
